@@ -1,39 +1,46 @@
-baseURL = 'https://example.org/'
-locale = 'zh-cn'
-title = '我的博客'
-theme = 'PaperMod'
-hasCJKLanguage = true
+baseURL                = 'https://example.org/'
+locale                 = 'zh-cn'
+defaultContentLanguage = 'zh'
+title                  = '我的博客'
+theme                  = 'stack'
+hasCJKLanguage         = true
+enableRobotsTXT        = true
+
+[pagination]
+    pagerSize = 5
+
+[permalinks]
+    post = '/p/:slug/'
+    page = '/:slug/'
 
 [params]
-  description = "记录学习与生活"
-  author = "我"
-  ShowReadingTime = true
-  ShowShareButtons = false
-  ShowPostNavLinks = true
-  ShowBreadCrumbs = true
-  ShowCodeCopyButtons = true
-  ShowWordCount = true
+    mainSections = ['post']
 
-[menu]
-  [[menu.main]]
-    name = "文章"
-    url = "/posts/"
-    weight = 1
-  [[menu.main]]
-    name = "关于"
-    url = "/about/"
-    weight = 2
-  [[menu.main]]
-    name = "搜索"
-    url = "/search/"
-    weight = 3
+    [params.sidebar]
+        emoji    = '✏️'
+        subtitle = '记录学习与生活'
+
+    [params.footer]
+        since = 2026
+
+    # 首页与文章页的侧边栏小工具（主题默认为空，这里手动开启）
+    [params.widgets]
+        homepage = [
+            { type = 'search' },
+            { type = 'archives', params = { limit = 5 } },
+            { type = 'categories', params = { limit = 10 } },
+            { type = 'tag-cloud', params = { limit = 10 } },
+        ]
+        page = [{ type = 'toc' }]
+
+    # 覆盖主题默认值，关闭评论（避免显示 Disqus 占位）
+    [params.comments]
+        enabled = false
 
 [markup]
-  [markup.highlight]
-    lineNos = false
-    style = "monokai"
-    codeFences = true
-    guessSyntax = true
-
-[outputs]
-  home = ["HTML", "RSS", "JSON"]
+    [markup.highlight]
+        codeFences  = true
+        guessSyntax = true
+        lineNos     = false
+    [markup.goldmark.renderer]
+        unsafe = true
