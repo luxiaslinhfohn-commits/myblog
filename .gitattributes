@@ -1,0 +1,10 @@
+# 统一以 LF 存储文本，避免 Windows 下的 CRLF 噪音；对 Cloudflare Linux 构建更友好
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg text
+*.woff binary
+*.woff2 binary
