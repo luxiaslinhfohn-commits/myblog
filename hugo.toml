@@ -19,6 +19,7 @@ enableRobotsTXT        = true
     [params.sidebar]
         emoji    = '✏️'
         subtitle = '记录学习与生活'
+        avatar   = '/img/avatar.jpg'
 
     [params.footer]
         since = 2026
