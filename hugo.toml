@@ -1,0 +1,39 @@
+baseURL = 'https://example.org/'
+locale = 'zh-cn'
+title = '我的博客'
+theme = 'PaperMod'
+hasCJKLanguage = true
+
+[params]
+  description = "记录学习与生活"
+  author = "我"
+  ShowReadingTime = true
+  ShowShareButtons = false
+  ShowPostNavLinks = true
+  ShowBreadCrumbs = true
+  ShowCodeCopyButtons = true
+  ShowWordCount = true
+
+[menu]
+  [[menu.main]]
+    name = "文章"
+    url = "/posts/"
+    weight = 1
+  [[menu.main]]
+    name = "关于"
+    url = "/about/"
+    weight = 2
+  [[menu.main]]
+    name = "搜索"
+    url = "/search/"
+    weight = 3
+
+[markup]
+  [markup.highlight]
+    lineNos = false
+    style = "monokai"
+    codeFences = true
+    guessSyntax = true
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
